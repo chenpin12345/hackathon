@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shh...我不想遇到人</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+</head>
+<body>
+    <div class="crt-overlay"></div>
+
+    <header class="env-bar">
+        <div class="env-item"><i class="fa-solid fa-location-dot"></i> 台北市 (Taipei)</div>
+        <div class="env-item" id="real-time-clock"><i class="fa-regular fa-clock"></i> --:--</div>
+        
+        <div class="env-item action-btn" id="btn-vault">
+            <i class="fa-solid fa-vault"></i> The Vault (<span id="vault-count">0</span>)
+        </div>
+    </header>
+
+    <aside class="vault-sidebar" id="vault-sidebar">
+        <div class="vault-header">
+            <h3><i class="fa-solid fa-lock"></i> 個人秘境</h3>
+            <button id="close-vault" class="icon-btn"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="vault-content" id="vault-content">
+            <p class="empty-vault">目前空無一物。<br>開始探索並收藏屬於你的隱藏場域吧。</p>
+        </div>
+    </aside>
+
+    <main class="container">
+        <section class="hero-section">
+            <h1 class="glitch-text" data-text="Shh...我不想遇到人">Shh...我不想遇到人</h1>
+            <p class="subtitle">避開人潮，尋找這座城市屬於你的隱藏場域</p>
+
+            <div class="search-wrapper">
+                <input type="file" id="image-upload" accept="image/*" hidden>
+                <button class="icon-btn tooltip" id="btn-image" aria-label="上傳氛圍圖片">
+                    <i class="fa-solid fa-image"></i>
+                </button>
+
+                <input type="text" id="search-input" placeholder="輸入關鍵字、貼上圖片，或說說心情...">
+                
+                <div id="audio-visualizer" class="hidden">
+                    <div class="audio-bar"></div>
+                    <div class="audio-bar"></div>
+                    <div class="audio-bar"></div>
+                    <div class="audio-bar"></div>
+                    <div class="audio-bar"></div>
+                    <span style="color: var(--accent); font-size: 0.85rem; margin-left: 10px; font-family: 'Fira Code', monospace;">攔截聲紋中...</span>
+                </div>
+
+                <button class="icon-btn tooltip" id="btn-voice" aria-label="語音輸入">
+                    <i class="fa-solid fa-microphone"></i>
+                </button>
+
+                <button class="submit-btn" id="btn-submit">
+                    <i class="fa-solid fa-paper-plane"></i>
+                </button>
+            </div>
+            
+            <div class="quick-tags">
+                <button class="tag" data-query="戶外空間 寧靜"><i class="fa-solid fa-tree"></i> 戶外空間</button>
+                <button class="tag" data-query="室內空間 避難所"><i class="fa-solid fa-door-closed"></i> 室內避難所</button>
+                <button class="tag" data-query="深夜微醺 不想分享"><i class="fa-solid fa-wine-glass"></i> 深夜微醺</button>
+            </div>
+        </section>
+
+        <section id="chat-section" class="hidden">
+            <div class="chat-container" id="chat-log"></div>
+            
+            <div id="terminal-loader" class="terminal-loader hidden">
+                <div class="terminal-header"><i class="fa-solid fa-terminal"></i> Crawler Process running...</div>
+                <div id="terminal-body" class="terminal-body"></div>
+            </div>
+        </section>
+
+        <section id="results-section" class="hidden">
+            <h3 class="section-title">為您挖掘的隱藏場域：</h3>
+            <div class="cards-grid" id="cards-container"></div>
+        </section>
+    </main>
+
+    <div id="detail-modal" class="modal-overlay hidden">
+        <div class="modal-content">
+            <button id="close-modal" class="icon-btn"><i class="fa-solid fa-xmark"></i></button>
+            <div id="modal-body"></div>
+            <div id="map-container" class="hacker-map"></div>
+        </div>
+    </div>
+
+    <button id="btn-theme" class="floating-theme-btn" title="切換深色/淺色模式">
+        <i class="fa-solid fa-sun"></i>
+    </button>
+
+    <script src="script.js"></script>
+</body>
+</html>
